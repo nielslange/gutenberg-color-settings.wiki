@@ -20,7 +20,7 @@ $ npm start
 ## Add attributes to block.json
 If we look up `block.json`, we see the following code:
 
-```
+```js
 {
 	"apiVersion": 2,
 	"name": "create-block/gutenberg-color-settings",
@@ -41,7 +41,7 @@ If we look up `block.json`, we see the following code:
 
 Let’s add the attributes we need for the color settings. Our `block.json` now looks like this:
 
-```
+```js
 {
 	"apiVersion": 2,
 	"name": "create-block/gutenberg-color-settings",
@@ -81,7 +81,7 @@ style.scss
 
 To make the functionality of our block reusable, let’s create a new file called `block.js`.  Within this file, we need to import the following dependencies:
 
-```
+```js
 /**
  * External dependencies
  */
@@ -93,7 +93,7 @@ import classnames from "classnames";
  
 Next, let's create our Edit component:
 
-```
+```js
 export default function Edit({ color, textColor, backgroundColor }) {
     const textColorClass = getColorClassName("color", textColor);
     const backgroundColorClass = getColorClassName(
@@ -113,7 +113,7 @@ export default function Edit({ color, textColor, backgroundColor }) {
 
 The final `block.js` looks like this:
 
-```
+```js
 /**
  * External dependencies
  */
@@ -140,7 +140,7 @@ export default function Edit({ color, textColor, backgroundColor }) {
 ## Add color settings to src/edit.js
 In `src/edit.js`, let’s first imports all needed dependencies:
 
-```
+```js
 /**
  * External dependencies
  */
@@ -162,7 +162,7 @@ import Block from "./block";
 
 Next, let’s create the ColorEdit component:
 
-```
+```js
 function ColorEdit({
 	attributes,
 	setAttributes,
@@ -200,7 +200,7 @@ function ColorEdit({
 
 Now, we need to run the ColorEdit component through the HOC component `withColors()`.  We can do that by adding the following code:
 
-```
+```js
 const Edit = withColors("color", {
 	textColor: "color",
 	backgroundColor: "color",
@@ -209,13 +209,13 @@ const Edit = withColors("color", {
 
 Finally, we export the Edit component:
 
-```
+```js
 export default Edit;
 ```
 
 The final `edit.js` looks like this:
 
-```
+```js
 /**
  * External dependencies
  */
